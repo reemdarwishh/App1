@@ -1,3 +1,5 @@
+// ignore_for_file: prefer_const_constructors
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -5,65 +7,109 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const Simplepro(),
+    return const MaterialApp(
+      debugShowCheckedModeBanner:false ,
+      home: FacebookApp(),
     );
   }
 }
 
-class Simplepro extends StatelessWidget {
-  const Simplepro({super.key});
+class FacebookApp extends StatelessWidget {
+  const FacebookApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:AppBar(
-        elevation:1 ,
-        title: Text("Facebook",style: TextStyle(color: Colors.indigoAccent),),
-
-        centerTitle: true,
-        leading:IconButton(onPressed: (){}, icon: Icon(Icons.menu,size: 35,)) ,
-
-        actions: [IconButton(onPressed: (){}, icon: Icon(Icons.message,size: 25,)),
-
-          IconButton(onPressed: (){}, icon: Icon(Icons.search,size: 25,))
-
-        ],
-        
-      ) ,
-      body:Container(
-        child: Text("hello to my site",style: TextStyle(color: Colors.pinkAccent,fontSize: 40,fontWeight:FontWeight.w500),),
-
-        padding:EdgeInsets.all(150),
-        margin: EdgeInsets.all(100) ,
-        height: 500,
-        width: 500,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: Colors.grey,borderRadius: BorderRadius.circular(50),
-          border: Border.all(color: Colors.black,width: 10)
-
-
+        appBar: AppBar(
+          title: Text("facebook",
+              style: TextStyle(
+                  color: Colors.blueAccent,
+                  fontSize: 27,
+                  fontWeight: FontWeight.w700)),
+          centerTitle: true,
+          leading: IconButton(
+            icon: Icon(
+              Icons.menu,
+              color: Colors.blueAccent,
+              size: 30,
+            ),
+            onPressed: () {},
+          ),
+          actions: [
+            IconButton(
+                icon: Icon(
+                  Icons.message,
+                  color: Colors.blueAccent,
+                  size: 30,
+                ),
+                onPressed: () {}),
+            IconButton(
+              icon: Icon(
+                Icons.search,
+                color: Colors.blueAccent,
+                size: 30,
+              ),
+              onPressed: () {},
+            ),
+          ],
+          backgroundColor: Colors.white,
+          elevation: 20,
         ),
-        
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {},
+          child: Icon(Icons.add),
+        ),
+      body:SingleChildScrollView(
+         child:  Column(
+           children: [
+             Container(
+               child:Text("hello",style: TextStyle(fontSize:40,color:Colors.greenAccent ,height: 1.5),
+               ),
+               height: 200,
+               width: 200,
+               alignment: Alignment.center,
+               color: Colors.grey,
+
+             ),
+             SizedBox(
+               height: 100,
+             ),
+             Container(
+               child:Text("lina",style: TextStyle(fontSize:40,color:Colors.greenAccent ,height: 1.5),
+               ),
+               height: 200,
+               width: 200,
+               alignment: Alignment.center,
+               color: Colors.white60,
 
 
+             ),
+             SizedBox(
+               height: 100,
+             ),
+             Container(
+               child:Icon(Icons.favorite,color: Colors.pinkAccent,size: 55,),
+               color:Colors.black ,
+               height: 200,
+               width: 200,
+               alignment: Alignment.center,
 
+
+             )
+           ],
+         ),
       )
-        
 
 
 
-      
-      
     );
+
+
+
+
   }
 }
